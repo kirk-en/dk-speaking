@@ -24,6 +24,8 @@ const icons={
 };
 const icon=name=>`<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="${name==='play'?'currentColor':'none'}" stroke="currentColor" stroke-width="${name==='pause'?3:1.6}" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[name]}"/></svg>`;
 const photos={
+  campus:['photo-grid/harvard',1290,1261,'Dennis seated in a lecture hall'],
+  podium:['photo-grid/cvision-podium',1320,862,'Dennis speaking from the lectern at C-Vision'],
   hero:['hero-cvision',2400,1200,'Dennis Kenney speaking at the C-Vision National Summit in New York'],
   summit:['photo-grid/cvision-stage',1320,878,'Dennis presenting The Power of Executive Presence to the audience','C-Vision National Summit, New York'],
   close:['photo-grid/cvision-closeup',1200,1500,'Dennis speaking at the C-Vision National Summit','C-Vision National Summit, New York'],
@@ -112,8 +114,8 @@ function intro(tag,title,lead,pic,buttons){
     ${photo(pic,true)}
   </div></section>`;
 }
-function list(title,rows,tag='What we’ll work on',extra=''){
-  return `<section class="wrap pad columns"><div>${label(tag)}<h2>${esc(title)}</h2>${extra}</div>
+function list(title,rows,tag='What we’ll work on',extra='',picture=''){
+  return `<section class="wrap pad ${picture?"columns illustrated":"focus"}"><div>${label(tag)}<h2>${esc(title)}</h2>${picture?photo(picture):""}${extra}</div>
     <div class="notes">${join(rows,([name,body,page],i)=>`<div><span aria-hidden="true">${String(i+1).padStart(2,'0')}</span><div><h3>${esc(name)}</h3><p>${esc(body)}</p>${page?link(page):''}</div></div>`)}</div></section>`;
 }
 const faq=data=>`<section class="mist"><div class="wrap pad columns"><div>${label('Frequently asked questions')}<h2>Before we meet</h2></div><div class="faq">${join(data,([q,a])=>`<details><summary>${esc(q)}${icon('down')}</summary><p>${esc(a)}</p></details>`)}</div></div></section>`;
@@ -122,8 +124,9 @@ const lesson=([title,first,next,why])=>`<section class="ink lesson"><div class="
 const profile=(tag,title,content,key,actions='',style='')=>`<section class="${style}"><div class="wrap pad profile">${photo(key)}<div>${label(tag)}<h2>${esc(title)}</h2>${join(content,t=>`<p>${esc(t)}</p>`)}${actions?`<div class="actions">${actions}</div>`:''}</div></div></section>`;
 function service(key) {
   const s=services[key];
+  const scene={presentations:'event',nyc:'gma',boston:'campus',academic:'harvard',students:'campus'};
   return intro(s.label,s.headline,s.lead,s.photo,book(s.action)+link('coaching','All coaching'))+
-    list(s.focus,s.notes)+lesson(s.lesson)+list('Inside a session',s.steps,'Working with Dennis',link('about','Meet your coach'))+
+    list(s.focus,s.notes)+lesson(s.lesson)+list('Inside a session',s.steps,'Working with Dennis',link('about','Meet your coach'),scene[key])+
     faq(questions[key])+(s.proof===null?'':proof(s.proof))+related(s.more)+endcap(s.close);
 }
 function home(){
@@ -162,16 +165,24 @@ function home(){
     <div id="book">${profile('The book','The Unexpected Stage',['From competitive hockey to the theater to Harvard, my path to coaching took a few turns. I wrote this book for anyone who has had to find their voice all over again.'],'cover',external(buy,'Find it on Amazon','button')+link('book','About the book'))}</div>
     ${endcap('Tell me about your audience.')}`;
 }
+function sessions(){
+  const choices=[
+    ['summit','Executive presence & pitches','Open a board meeting with the decision you need. Rehearse the objection most likely to derail your pitch.','presentations','Explore executive coaching'],
+    ['campus','Interviews & personal brand','Go beyond your résumé. Practice telling a hiring panel about a choice you made, what you did and what changed.','contact','Plan an interview rehearsal'],
+    ['gma','Media & on-camera training','Practice a live interview, check your framing and eye line, and answer a tough question in one clear sentence.','contact','Ask about media training'],
+    ['columbia','Faculty job talks & research','Explain your contribution to someone outside your field. Then take questions from the specialist in the room.','academic','Explore academic coaching'],
+    ['class','Students & families','Prepare for a speech, a debate round or an admissions interview. Students practice telling their own stories in their own words.','students','Explore student coaching'],
+    ['podium','Company programs','Bring a pitch your team gives every week. We’ll rehearse it for two different clients and hear where each one starts listening.','speaking','See workshops & keynotes']
+  ];
+  return `<section id="practice" class="wrap pad">${label('Choose a focus')}<h2>Find your session</h2>
+    <div class="paths sessions">${join(choices,([pic,title,body,key,action])=>`<article>
+      <a href="${links[key][0]}" class="pathphoto ${pic}" aria-label="${esc(action)}">${image(pic)}</a>
+      <h3>${esc(title)}</h3><p>${esc(body)}</p><div>${link(key,action)}</div>
+    </article>`)}</div></section>`;
+}
 function coachingPage(){
   return intro('Private coaching','Public speaking coaching','Tell me where you’ll be speaking and who will be listening. We’ll work on the material you have to deliver and rehearse the questions that might follow.','studio',book()+`<a class="textlink" href="#practice">Explore coaching ${icon('down')}</a>`)+
-  `<div id="practice">${list('Find your session',[
-    ['Executive presence & pitches','Prepare for a board vote, a client pitch or a difficult message to your team. Rehearse the ask, the evidence and the hardest objection.','presentations'],
-    ['Interviews & personal brand','Choose the stories that show how you work. Practice answering a hiring panel, introducing yourself or discussing a career change without reciting your résumé.','contact'],
-    ['Media & on-camera training','We’ll practice a live interview, check framing and eye line, and get your answer down to a sentence that still sounds like you.','about'],
-    ['Faculty job talks & research','Make your contribution clear to listeners outside your field. Practice the interruptions and follow-up questions you expect from faculty.','academic'],
-    ['Students & families','One-on-one preparation for speeches, competitive debate and admissions interviews. Students practice telling their own stories.','students'],
-    ['Company programs','For groups, I design a session around the conversations your people are already having with clients or leadership.','speaking']
-  ],'Choose a focus')} </div>`+lesson(['Get to the moment.', '“My biggest strength is leadership.”', '“On my second day, two teams asked me for opposite things. I had to get them in the same room.”','Imagine a hiring manager asking you about a strength. Give them a scene they can picture. Then show them the choice you made and what happened next.'])+proof(5)+related(['nyc','boston','about'])+endcap();
+  sessions()+lesson(['Get to the moment.', '“My biggest strength is leadership.”', '“On my second day, two teams asked me for opposite things. I had to get them in the same room.”','Imagine a hiring manager asking you about a strength. Give them a scene they can picture. Then show them the choice you made and what happened next.'])+proof(5)+related(['nyc','boston','about'])+endcap();
 }
 function speaking(){
   return intro('For organizations','Corporate workshops & keynotes','Bring a client pitch, a leadership update or a tough conversation to the room. Your team will practice it, receive feedback and deliver it again.','summit',link('contact','Discuss your event')+reel())+
@@ -179,7 +190,7 @@ function speaking(){
     ['A keynote for your event','At the C-Vision National Summit in New York I presented “Make Your Message Land: The Power of Executive Presence.” Let’s shape a talk around the moment your audience faces next.'],
     ['A hands-on workshop','We’ll choose a presentation your team already gives, listen to part of it together and practice a stronger version. Choose a single session, a half day or a full day.'],
     ['A series with individual coaching','Give your team time to apply the feedback between sessions. Leaders can bring a sensitive pitch or presentation into a private follow-up rehearsal.']
-  ],'In person or online',book('Plan a workshop'))+
+  ],'In person or online',book('Plan a workshop'),'podium')+
   profile('A workshop in practice','One deck, two audiences',['Take a product update your team gives every month. Deliver it first to an engineer, then to a buyer deciding whether to renew.','We’ll listen for the sentence where each person starts paying attention and move it up. Your team leaves with two usable openings for the same presentation.'],'event',link('contact','Tell me about your team'),'ink')+
   list('Topics for your audience',[
     ['Leadership communication','Explain a hard decision, acknowledge the trade-offs and tell people what changes for them.'],
@@ -187,7 +198,7 @@ function speaking(){
     ['The confident presenter','Use a pause to settle the room, give your hands a purpose and recover after losing your place.'],
     ['Inclusive communication','Notice who gets heard in a meeting and practice ways to invite a contribution, handle a disagreement and give credit.'],
     ['Interviews and live Q&A','Practice a direct answer, a follow-up and a return to your main idea under time pressure.']
-  ],'Keynotes & workshops')+proof(4)+endcap('Planning an event?','Share your date, audience size, location and what you want people to be able to do afterward.');
+  ],'Keynotes & workshops','','close')+proof(4)+endcap('Planning an event?','Share your date, audience size, location and what you want people to be able to do afterward.');
 }
 function about(){
   return intro('About Dennis','Dennis Kenney','I founded Ivy Level Speaking to give people the kind of rehearsal actors get before opening night. A place to try the words out loud, take a note and try again.','ted',external('https://www.youtube.com/watch?v=zuG3YXpt4PI','Watch my TEDx talk','button')+external(interview,'NBC interview · 5:09'))+
@@ -197,7 +208,7 @@ function about(){
     ['On stage','I’m a TEDx speaker and have served as head speaking director for TEDxHarvard. At the Harvard Graduate School of Design, I’ve helped four classes of Loeb Fellows shape their talks and stage the evening.'],
     ['At work','I coach leaders preparing for high-stakes meetings and speak at events including the C-Vision National Summit in New York.','speaking'],
     ['At school','I work privately with middle and high school students on speech, debate and admissions interviews.','students']
-  ],'Ivy Level Speaking',link('book','My book, The Unexpected Stage'))+endcap();
+  ],'Ivy Level Speaking',link('book','My book, The Unexpected Stage'),'class')+endcap();
 }
 function bookPage(){
   return intro('A book by Dennis Kenney','The Unexpected Stage','I grew up on a hockey rink. I trained as an actor. Today, I work with speakers in boardrooms and classrooms. This is the story of the turns in between.','cover',external(buy,'Find it on Amazon','button')+link('about','About the author'))+
