@@ -367,3 +367,4 @@ iframe{border:0;width:100%;height:100%}
 .herotext .label{font-size:clamp(.72rem,.91vw,.84rem);letter-spacing:.155em}
 @media(max-width:760px){.herotext .label{font-size:clamp(.61rem,2.64vw,.75rem);letter-spacing:.12em}}
 @media(max-width:370px){.herotext .label{letter-spacing:.07em}}
+@media(max-width:760px){.hero .portrait{bottom:auto;margin-block:0}.hero .herotext{padding-top:clamp(13.9rem,69vw,24.5rem)}}
