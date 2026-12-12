@@ -1,6 +1,17 @@
 [build]
   functions = "netlify/functions"
+
+[[redirects]]
+  from = "/ivy-home"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/ivy-presentations"
+  to = "/coaching/presentations"
+  status = 301
+
 [[redirects]]
   from = "/*"
-  to = "/"
+  to = "/app.html"
   status = 200
