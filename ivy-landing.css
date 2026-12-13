@@ -89,11 +89,12 @@ details[open]>summary svg{transform:rotate(180deg)}
 .paused .motion svg+svg{display:block}
 .marks{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1.45rem 3rem;padding-inline:4vw}
 .marks img{height:3.65rem;object-fit:contain;flex:none;filter:grayscale(1) contrast(1.25);opacity:.87;mix-blend-mode:multiply}
+.marks .mark-name{flex:none;text-align:center;width:10.75rem;color:#222;font:700 2.4rem/1.25 'Helvetica Neue',Arial,sans-serif;letter-spacing:-.035em}
 .marks[aria-hidden]{display:none}
 .animated .track{mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .animated .marks{display:flex;flex-wrap:nowrap;padding:0;gap:0;justify-content:space-around;min-width:100vw}
-.animated .marks img{margin-inline:clamp(2.25rem,3.25vw,4.75rem)}
-.animated .belt{display:flex;width:max-content;animation:roll 65s linear infinite}
+.animated .marks>*{margin-inline:clamp(2.25rem,3.25vw,4.75rem)}
+.animated .belt{display:flex;width:max-content;animation:roll 55s linear infinite}
 .animated.paused .belt{animation-play-state:paused}
 @keyframes roll{to{transform:translate3d(-50%,0,0)}}
 /* Home, coaching and author spreads */
@@ -293,8 +294,9 @@ iframe{border:0;width:100%;height:100%}
   .credit h2{font-size:.66rem;margin-bottom:1.35rem}
   .motion{right:-.6rem}
   .marks img{height:2.9rem;width:auto;max-width:8.7rem}
-  .animated .marks img{margin-inline:1.5rem}
-  .animated .belt{animation-duration:60s}
+  .marks .mark-name{width:8.9rem;font-size:1.95rem}
+  .animated .marks>*{margin-inline:1.5rem}
+  .animated .belt{animation-duration:51s}
   .profile,.profile:has(.cover),.intro,.intro.summit,.intro.class,.columns,.contact .columns,.gallery{grid-template-columns:minmax(0,1fr);gap:2.1rem}
   .intro{padding-block:1.5rem 3.25rem}
   .intro figure{grid-row:1}
@@ -382,11 +384,6 @@ iframe{border:0;width:100%;height:100%}
   .herotext .reel span{width:2.5rem;height:2.5rem}
   .herotext .actions{gap:.85rem}
   .herotext .button{padding-inline:.82rem}
-}
-/* Leave the clear space inside the Sanofi artwork intact on both passes. */
-.marks img[src$="SANOFI_LOGO_RGB.png"]{width:10.75rem;height:auto;max-width:none;margin-block:-.55rem;filter:none;opacity:1;mix-blend-mode:normal}
-@media(max-width:760px){
-  .marks img[src$="SANOFI_LOGO_RGB.png"]{width:8.9rem}
 }
 /* Session photographs and illustrated coaching notes */
 .sessions{row-gap:clamp(2.4rem,4vw,4.25rem)}
