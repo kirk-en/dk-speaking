@@ -394,7 +394,7 @@ iframe{border:0;width:100%;height:100%}
 .illustrated .photograph{margin:1.6rem 0 0;max-width:29rem}
 .illustrated .photograph.close{max-width:26rem}
 .illustrated .photograph+*{margin-top:1.15rem}
-.illustrated .photograph:not(.class,.podium,.close){max-width:21rem}
+.illustrated .photograph:not(.class,.classroom,.podium,.close){max-width:21rem}
 .illustrated .photograph.podium{max-width:31rem}
 .focus .notes{margin-top:2rem}
 @media(min-width:761px){

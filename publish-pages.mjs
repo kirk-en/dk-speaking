@@ -24,6 +24,7 @@ const icons={
 };
 const icon=name=>`<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="${name==='play'?'currentColor':'none'}" stroke="currentColor" stroke-width="${name==='pause'?3:1.6}" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[name]}"/></svg>`;
 const photos={
+  classroom:['photo-grid/dennis-kenney-classroom',1440,960,'Dennis Kenney teaching a class and pointing toward students during a presentation'],
   campus:['photo-grid/harvard',1290,1261,'Dennis seated in a lecture hall'],
   podium:['photo-grid/cvision-podium',1320,862,'Dennis speaking from the lectern at C-Vision'],
   hero:['hero-cvision',2400,1200,'Dennis Kenney speaking at the C-Vision National Summit in New York'],
@@ -114,8 +115,8 @@ function intro(tag,title,lead,pic,buttons){
     ${photo(pic,true)}
   </div></section>`;
 }
-function list(title,rows,tag='What we’ll work on',extra='',picture=''){
-  return `<section class="wrap pad ${picture?"columns illustrated":"focus"}"><div>${label(tag)}<h2>${esc(title)}</h2>${picture?photo(picture):""}${extra}</div>
+function list(title,rows,tag='What we’ll work on',extra='',picture='',id=''){
+  return `<section${id?` id="${esc(id)}"`:""} class="wrap pad ${picture?"columns illustrated":"focus"}"><div>${label(tag)}<h2>${esc(title)}</h2>${picture?photo(picture):""}${extra}</div>
     <div class="notes">${join(rows,([name,body,page],i)=>`<div><span aria-hidden="true">${String(i+1).padStart(2,'0')}</span><div><h3>${esc(name)}</h3><p>${esc(body)}</p>${page?link(page):''}</div></div>`)}</div></section>`;
 }
 const faq=data=>`<section class="mist"><div class="wrap pad columns"><div>${label('Frequently asked questions')}<h2>Before we meet</h2></div><div class="faq">${join(data,([q,a])=>`<details><summary>${esc(q)}${icon('down')}</summary><p>${esc(a)}</p></details>`)}</div></div></section>`;
@@ -124,9 +125,9 @@ const lesson=([title,first,next,why])=>`<section class="ink lesson"><div class="
 const profile=(tag,title,content,key,actions='',style='')=>`<section class="${style}"><div class="wrap pad profile">${photo(key)}<div>${label(tag)}<h2>${esc(title)}</h2>${join(content,t=>`<p>${esc(t)}</p>`)}${actions?`<div class="actions">${actions}</div>`:''}</div></div></section>`;
 function service(key) {
   const s=services[key];
-  const scene={presentations:'event',nyc:'gma',boston:'campus',academic:'harvard',students:'campus'};
+  const scene={presentations:'event',nyc:'gma',boston:'campus',academic:'harvard',students:'classroom'};
   return intro(s.label,s.headline,s.lead,s.photo,book(s.action)+link('coaching','All coaching'))+
-    list(s.focus,s.notes)+lesson(s.lesson)+list('Inside a session',s.steps,'Working with Dennis',link('about','Meet your coach'),scene[key])+
+    list(s.focus,s.notes)+lesson(s.lesson)+list('Inside a session',s.steps,'Working with Dennis',link('about','Meet your coach'),scene[key],'inside-a-session')+
     faq(questions[key])+(s.proof===null?'':proof(s.proof))+related(s.more)+endcap(s.close);
 }
 function home(){
