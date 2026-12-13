@@ -37,6 +37,7 @@ const photos={
   columbia:['photo-grid/dennis-photogrid-5',994,994,'Dennis at Columbia Business School','Columbia Business School'],
   class:['photo-grid/students',1290,1148,'Dennis with a class in a lecture hall'],
   event:['photo-grid/zemits-stage',1100,1471,'Dennis speaking at a Zemits event','Zemits'],
+  author:['/dennis-kenney-the-unexpected-stage.jpg',1756,2336,'Dennis Kenney holding a copy of The Unexpected Stage'],
   cover:['/book-cover.png',1080,1661,'The Unexpected Stage by Dennis Kenney']
 };
 function image(key,early=false) {
@@ -213,7 +214,7 @@ function about(){
 }
 function bookPage(){
   return intro('A book by Dennis Kenney','The Unexpected Stage','I grew up on a hockey rink. I trained as an actor. Today, I work with speakers in boardrooms and classrooms. This is the story of the turns in between.','cover',external(buy,'Find it on Amazon','button')+link('about','About the author'))+
-  profile('Inside the book','Starting over in a different room',['A change in roles can unsettle even a seasoned speaker. The habits that once came naturally suddenly feel unfamiliar.','In The Unexpected Stage, I pair stories from sports, theater, television and teaching with practical exercises for readers stepping into a new role or finding their footing after a setback.'],'studio',external(buy,'See the book on Amazon'))+
+  profile('Inside the book','Starting over in a different room',['A change in roles can unsettle even a seasoned speaker. The habits that once came naturally suddenly feel unfamiliar.','In The Unexpected Stage, I pair stories from sports, theater, television and teaching with practical exercises for readers stepping into a new role or finding their footing after a setback.'],'author',external(buy,'See the book on Amazon'))+
   endcap('Bring the conversation to your audience.','Tell me about your group and the change they’re navigating. We can build a talk around that moment.');
 }
 function testimonials(){
