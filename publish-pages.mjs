@@ -83,12 +83,12 @@ const logos=[
  ['HBS-styleguide-primary-logo-3-1024x507.png','Harvard Business School',153],
  ['Nyu-color.png','NYU',122],['Columbia-Business-School-Logo-FC-2.png','Columbia Business School',165],
  ['mit.png','MIT Sloan School of Management',102],['general-electric-logo-png-transparent.png','General Electric',58],
- ['SANOFI_LOGO_RGB.png','Sanofi',129],['GMA_logo_2021.png','Good Morning America',83],
+ [null,'Sanofi'],['GMA_logo_2021.png','Good Morning America',83],
  ['ABC-News-Logo-2007.png','ABC News',136],['forbes-logo-black-transparent.png','Forbes',119],
  ['nyt.png','The New York Times',202],['QVC-Logo.png','QVC',61],['Yahoo-logo.png','Yahoo',120]
 ];
 function marquee() {
-  const group=duplicate=>`<div class="marks"${duplicate?' aria-hidden="true"':''}>${join(logos,([file,alt,w])=>`<img src="/logos/${file}" width="${w}" height="62" decoding="async" alt="${duplicate?'':esc(alt)}">`)}</div>`;
+  const group=duplicate=>`<div class="marks"${duplicate?' aria-hidden="true"':''}>${join(logos,([file,alt,w])=>file?`<img src="/logos/${file}" width="${w}" height="62" decoding="async" alt="${duplicate?'':esc(alt)}">`:`<span class="mark-name">${esc(alt)}</span>`)}</div>`;
   return `<section class="credit" aria-label="Selected teaching, speaking and media appearances"><div class="wrap"><h2>Teaching, speaking &amp; media</h2>
   <button type="button" class="motion" aria-label="Pause logos" hidden>${icon('pause')}${icon('play')}</button></div>
   <div class="track"><div class="belt">${group(false)}${group(true)}</div></div></section>`;
